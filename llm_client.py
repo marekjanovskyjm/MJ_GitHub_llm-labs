@@ -1,13 +1,10 @@
-import os
 from google import genai
 
-client = genai.Client(
-    api_key=os.environ["GEMINI_API_KEY"]
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-3.8-flash",
+    input="Napiš Hello World a krátce vysvětli, že Gemini API funguje."
 )
 
-response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents="Napiš Hello World a krátce vysvětli, že Gemini API funguje."
-)
-
-print(response.text)
+print(interaction.output_text)
