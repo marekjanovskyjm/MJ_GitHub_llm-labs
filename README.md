@@ -6,6 +6,20 @@ Cílem je pochopit, jak může LLM používat externí nástroje (tools / functi
 
 V tomto příkladu dostane Gemini k dispozici jednoduchou Python funkci `calculate()`, kterou může použít pro matematické výpočty.
 
+## Spuštění ve Windows
+
+V PowerShellu:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install google-genai
+
+$env:GEMINI_API_KEY="TVUJ_API_KLIC"
+
+python llm_tool_demo.py
+```
+
 ## 🎯 Co si na projektu zkouším
 
 - zavolání LLM přes Gemini API
@@ -46,26 +60,3 @@ Uživatel → Gemini → Python tool → výsledek → Gemini → uživatel
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-
-
-## Spuštění ve Windows
-
-V PowerShellu:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install google-genai
-
-$env:GEMINI_API_KEY="TVUJ_API_KLIC"
-
-python llm.py
-```
-
-Při dalším spuštění stačí:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-$env:GEMINI_API_KEY="TVUJ_API_KLIC"
-python llm.py
-```
