@@ -46,3 +46,26 @@ Uživatel → Gemini → Python tool → výsledek → Gemini → uživatel
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+
+
+## Spuštění ve Windows
+
+V PowerShellu:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install google-genai
+
+$env:GEMINI_API_KEY="TVUJ_API_KLIC"
+
+python llm.py
+```
+
+Při dalším spuštění stačí:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+$env:GEMINI_API_KEY="TVUJ_API_KLIC"
+python llm.py
+```
