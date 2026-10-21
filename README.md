@@ -13,10 +13,8 @@ V PowerShellu:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install google-genai
-
+pip install -r requirements.txt
 $env:GEMINI_API_KEY="TVUJ_API_KLIC"
-
 python llm_tool_demo.py
 ```
 
